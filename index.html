@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spiko Treasury Client View · Built by Saranne Ndamba</title>
+<meta name="description" content="A bespoke treasury client view built before applying to Spiko. By Saranne Ndamba, Finance Manager candidate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1F44;
+    --navy-deep: #061230;
+    --navy-soft: #142B5C;
+    --cream: #F5F1E8;
+    --cream-warm: #EDE5D3;
+    --paper: #FAF7F0;
+    --gold: #C9A961;
+    --gold-soft: #DCC68A;
+    --teal: #2D6A6A;
+    --ink: #0A1F44;
+    --ink-soft: #3A4A6B;
+    --rule: rgba(10, 31, 68, 0.12);
+    --rule-strong: rgba(10, 31, 68, 0.25);
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ───────── TOP BAR ───────── */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(250, 247, 240, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    z-index: 100;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+  .brand .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin: 0 8px;
+    transform: translateY(-2px);
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .lang-toggle button {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .lang-toggle button.active {
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  /* ───────── HERO ───────── */
+  .hero {
+    padding: 140px 32px 100px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 60px;
+    align-items: end;
+  }
+
+  .hero-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span::before {
+    content: "→ ";
+    color: var(--gold);
+    margin-right: 4px;
+  }
+
+  h1.hero-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 6.5vw, 88px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+    margin-bottom: 28px;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--teal);
+    font-weight: 300;
+  }
+  h1.hero-title .gold {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 14px 26px;
+    background: var(--navy);
+    color: var(--cream);
+    border: none;
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s;
+  }
+  .btn:hover { background: var(--navy-deep); transform: translateY(-1px); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--navy);
+    border: 1px solid var(--rule-strong);
+  }
+  .btn.ghost:hover { background: var(--cream); }
+
+  /* Candidate stamp */
+  .stamp {
+    border: 1.5px solid var(--navy);
+    padding: 22px 24px;
+    background: var(--cream);
+    position: relative;
+    transform: rotate(-1.5deg);
+    box-shadow: 6px 6px 0 var(--gold-soft);
+  }
+  .stamp::before {
+    content: "CANDIDATURE";
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: var(--paper);
+    padding: 0 8px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--navy);
+  }
+  .stamp-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .stamp-role {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .stamp-fact {
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule-strong);
+  }
+
+  /* ───────── SECTION FRAME ───────── */
+  section {
+    padding: 100px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::before {
+    content: "";
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+  h2 em { font-style: italic; color: var(--teal); }
+
+  .section-lede {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-bottom: 56px;
+    font-weight: 300;
+  }
+
+  /* ───────── SECTION 1: THE BRIEF ───────── */
+  .brief-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .brief-cell {
+    padding: 32px 28px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .brief-cell:nth-child(2n) { border-right: none; }
+  .brief-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .brief-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .brief-value {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .brief-detail {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ───────── SECTION 2: CLIENT VIEW DASHBOARD ───────── */
+  .dash {
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 40px;
+    margin-top: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .dash::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle at top right, rgba(201, 169, 97, 0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .dash-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(245, 241, 232, 0.15);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .dash-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .dash-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pulse {
+    width: 8px; height: 8px;
+    background: #4ADE80;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+
+  .balances {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(245, 241, 232, 0.15);
+    margin-bottom: 32px;
+  }
+  .bal-cell {
+    background: var(--navy);
+    padding: 22px 20px;
+  }
+  .bal-flag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold-soft);
+    margin-bottom: 10px;
+  }
+  .bal-amount {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .bal-yield {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #4ADE80;
+  }
+  .bal-yield::before {
+    content: "▲ ";
+    margin-right: 2px;
+  }
+
+  .dash-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .dash-block h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 16px;
+  }
+
+  .ledger {
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(245, 241, 232, 0.08);
+    align-items: center;
+  }
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-date { color: var(--gold-soft); }
+  .ledger-desc { color: var(--cream); }
+  .ledger-amt { color: #4ADE80; font-weight: 500; }
+  .ledger-amt.neg { color: #FB923C; }
+
+  .controls-list {
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .controls-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(245, 241, 232, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .controls-list li:last-child { border-bottom: none; }
+  .control-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+  }
+  .status-ok { background: rgba(74, 222, 128, 0.15); color: #4ADE80; }
+  .status-pending { background: rgba(201, 169, 97, 0.15); color: var(--gold-soft); }
+
+  /* ───────── SECTION 3: HOW I'D RUN THE CLOSE ───────── */
+  .close-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    margin-top: 32px;
+    border: 1px solid var(--rule);
+  }
+  .close-day {
+    background: var(--paper);
+    padding: 28px 20px;
+    position: relative;
+  }
+  .close-day-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .close-day-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .close-day-task {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .close-day-task strong {
+    font-weight: 600;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  /* ───────── SECTION 4: CASH FORECAST CHART ───────── */
+  .forecast-card {
+    border: 1px solid var(--rule);
+    padding: 32px;
+    background: var(--paper);
+    margin-top: 32px;
+  }
+  .forecast-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .forecast-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .forecast-legend {
+    display: flex;
+    gap: 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+  }
+
+  .chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ───────── SECTION 5: AI/AUTOMATION STACK ───────── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .stack-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 28px 24px;
+    transition: all 0.25s;
+  }
+  .stack-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .stack-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+  .stack-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .stack-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .stack-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .stack-tools span {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--cream);
+    color: var(--navy);
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ───────── SECTION 6: KNR PARALLELS ───────── */
+  .parallel-table {
+    margin-top: 32px;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .parallel-row {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    border-bottom: 1px solid var(--rule);
+    align-items: stretch;
+  }
+  .parallel-row:last-child { border-bottom: none; }
+  .parallel-row.head {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .parallel-cell {
+    padding: 22px 24px;
+  }
+  .parallel-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream-warm);
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 24px;
+  }
+  .parallel-row.head .parallel-arrow {
+    background: var(--navy-deep);
+    color: var(--gold);
+  }
+  .parallel-cell strong {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 500;
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .parallel-row:not(.head) .parallel-cell {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ───────── SECTION 7: PROBLEMS ───────── */
+  .problems-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .problem-card {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    overflow: hidden;
+    transition: border-color 0.25s;
+  }
+  .problem-card:hover { border-color: var(--gold); }
+  .problem-num {
+    background: var(--navy);
+    color: var(--gold-soft);
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .problem-body {
+    padding: 28px 32px;
+  }
+  .problem-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .problem-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+  .problem-section {
+    margin-top: 14px;
+  }
+  .problem-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .problem-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .problem-text.ink-soft { color: var(--ink-soft); }
+  .problem-cite {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--cream);
+    color: var(--navy);
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-left: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ───────── SECTION 8: WHAT 90 DAYS LOOKS LIKE ───────── */
+  .timeline {
+    margin-top: 40px;
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--rule-strong);
+  }
+  .tl-item {
+    position: relative;
+    padding-left: 56px;
+    padding-bottom: 36px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: 11px;
+    top: 6px;
+    width: 11px; height: 11px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+  .tl-when {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .tl-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .tl-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 700px;
+  }
+
+  /* ───────── SECTION 8: MANIFESTO ───────── */
+  .manifesto {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 100px 32px;
+    margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .manifesto-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .manifesto::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 30%, rgba(201, 169, 97, 0.12), transparent 50%),
+      radial-gradient(circle at 85% 70%, rgba(45, 106, 106, 0.18), transparent 50%);
+  }
+  .manifesto .section-tag { color: var(--gold); }
+  .manifesto h2 {
+    color: var(--cream);
+    font-size: clamp(32px, 4.5vw, 56px);
+    line-height: 1.1;
+  }
+  .manifesto h2 em { color: var(--gold-soft); }
+  .manifesto-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--cream);
+    padding: 32px 0;
+    border-top: 1px solid rgba(245, 241, 232, 0.2);
+    border-bottom: 1px solid rgba(245, 241, 232, 0.2);
+    margin: 32px 0;
+    font-weight: 300;
+  }
+  .manifesto-quote::before {
+    content: "“";
+    font-size: 64px;
+    line-height: 0;
+    color: var(--gold);
+    margin-right: 8px;
+    vertical-align: -16px;
+  }
+  .manifesto-sign {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .sign-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .sign-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gold-soft);
+    text-transform: uppercase;
+  }
+  .sign-cta {
+    display: flex;
+    gap: 12px;
+  }
+  .sign-cta .btn {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+  .sign-cta .btn:hover { background: var(--gold-soft); }
+  .sign-cta .btn.ghost {
+    background: transparent;
+    border: 1px solid rgba(245, 241, 232, 0.3);
+    color: var(--cream);
+  }
+  .sign-cta .btn.ghost:hover { background: rgba(245, 241, 232, 0.08); }
+
+  /* ───────── FOOTER ───────── */
+  footer {
+    background: var(--navy-deep);
+    color: var(--cream);
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--gold-soft);
+  }
+  .footer-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(245, 241, 232, 0.5);
+    letter-spacing: 0.08em;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .footer-links a {
+    color: var(--gold-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+
+  /* ───────── ANIMATIONS ───────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ───────── RESPONSIVE ───────── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .stamp { max-width: 320px; }
+    .brief-grid { grid-template-columns: 1fr; }
+    .brief-cell { border-right: none; }
+    .balances { grid-template-columns: repeat(2, 1fr); }
+    .dash-row { grid-template-columns: 1fr; gap: 24px; }
+    .close-flow { grid-template-columns: repeat(2, 1fr); }
+    .stack-grid { grid-template-columns: 1fr; }
+    .parallel-row { grid-template-columns: 1fr; }
+    .problem-card { grid-template-columns: 60px 1fr; }
+    .problem-num { font-size: 28px; }
+    .problem-body { padding: 22px 20px; }
+    .parallel-arrow {
+      padding: 8px;
+      transform: rotate(90deg);
+    }
+    .topbar { padding: 12px 20px; }
+    .hero, section { padding-left: 20px; padding-right: 20px; }
+    .dash { padding: 28px 20px; }
+    .manifesto { padding: 70px 20px; }
+  }
+
+  @media (max-width: 500px) {
+    .hero { padding-top: 110px; padding-bottom: 60px; }
+    .hero-meta { font-size: 10px; }
+    .balances { grid-template-columns: 1fr; }
+    .close-flow { grid-template-columns: 1fr; }
+    .footer-inner { justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<div class="topbar">
+  <div class="brand">
+    <span data-en="Saranne Ndamba" data-fr="Saranne Ndamba">Saranne Ndamba</span>
+    <span class="dot"></span>
+    <span data-en="Built for Spiko" data-fr="Conçu pour Spiko">Built for Spiko</span>
+  </div>
+  <div class="lang-toggle">
+    <button class="active" data-lang="en">EN</button>
+    <button data-lang="fr">FR</button>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-meta">
+    <span data-en="Finance Manager · Application Pack" data-fr="Finance Manager · Dossier de candidature">Finance Manager · Application Pack</span>
+    <span data-en="Paris · Hybrid" data-fr="Paris · Hybride">Paris · Hybrid</span>
+    <span data-en="November 2026" data-fr="Novembre 2026">November 2026</span>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-title">
+        <span data-en="Before " data-fr="Avant ">Before </span><em data-en="writing" data-fr="d'écrire">writing</em><span data-en=" the cover letter," data-fr=" la lettre,"> the cover letter,</span><br>
+        <span data-en="I built " data-fr="j'ai construit ">I built </span><span class="gold" data-en="the client view." data-fr="la console client.">the client view.</span>
+      </h1>
+
+      <p class="hero-sub" data-en="A bespoke treasury console, modeled on how a Spiko B2B customer would actually run multi-currency cash, daily yield reconciliation, and segregated client funds. Built before applying. Because finance is a craft you demonstrate, not describe." data-fr="Une console de trésorerie sur-mesure, pensée comme un client B2B de Spiko gérerait sa trésorerie multi-devises, sa réconciliation quotidienne d'intérêts et la ségrégation des fonds clients. Conçue avant de candidater. Parce que la finance se démontre, ne se décrit pas.">
+        A bespoke treasury console, modeled on how a Spiko B2B customer would actually run multi-currency cash, daily yield reconciliation, and segregated client funds. Built before applying. Because finance is a craft you demonstrate, not describe.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#dashboard" class="btn">
+          <span data-en="See the build" data-fr="Voir la console">See the build</span>
+          <span>→</span>
+        </a>
+        <a href="#manifesto" class="btn ghost" data-en="Why Spiko" data-fr="Pourquoi Spiko">Why Spiko</a>
+      </div>
+    </div>
+
+    <div class="stamp">
+      <div class="stamp-name">Saranne<br>Ndamba</div>
+      <div class="stamp-role" data-en="Finance Manager · 6 yrs" data-fr="Finance Manager · 6 ans">Finance Manager · 6 yrs</div>
+      <div class="stamp-fact" data-en="MSc Finance &amp; Investment Mgmt · Multi-entity treasury since 2022 · 14 platforms shipped" data-fr="MSc Finance &amp; Investment Mgmt · Trésorerie multi-entités depuis 2022 · 14 plateformes livrées">
+        MSc Finance &amp; Investment Mgmt · Multi-entity treasury since 2022 · 14 platforms shipped
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 1: THE BRIEF ─── -->
+<section>
+  <div class="section-tag" data-en="01 · The Brief" data-fr="01 · Le Brief">01 · The Brief</div>
+  <h2 data-en="Reading the JD as a&nbsp;<em>scope document</em>." data-fr="Lire la fiche de poste comme un&nbsp;<em>cahier des charges</em>.">Reading the JD as a&nbsp;<em>scope document</em>.</h2>
+  <p class="section-lede" data-en="Spiko isn't hiring a finance generalist. It's hiring someone to build the close, own statutory and prudential reporting, run cash discipline across multiple jurisdictions and currencies, and design controls that scale with a regulated group expanding beyond France. Here's what the role actually asks for, read in plain language." data-fr="Spiko ne cherche pas un finance généraliste. Spiko cherche quelqu'un pour construire la clôture, piloter le reporting statutaire et prudentiel, tenir la discipline cash à travers plusieurs juridictions et devises, et concevoir les contrôles d'un groupe régulé qui s'étend au-delà de la France. Voici ce que le poste demande, en langage clair.">
+    Spiko isn't hiring a finance generalist. It's hiring someone to build the close, own statutory and prudential reporting, run cash discipline across multiple jurisdictions and currencies, and design controls that scale with a regulated group expanding beyond France. Here's what the role actually asks for, read in plain language.
+  </p>
+
+  <div class="brief-grid">
+    <div class="brief-cell">
+      <div class="brief-label" data-en="Mandate · 1" data-fr="Mandat · 1">Mandate · 1</div>
+      <div class="brief-value" data-en="Run the close" data-fr="Tenir la clôture">Run the close</div>
+      <div class="brief-detail" data-en="Monthly P&amp;L and balance sheet, quarterly reviews, annual closing, coordinated with external accountants, auditors, and the AMF perimeter." data-fr="Clôture mensuelle P&amp;L et bilan, revues trimestrielles, clôture annuelle, coordonnée avec experts-comptables externes, CAC, et périmètre AMF.">
+        Monthly P&amp;L and balance sheet, quarterly reviews, annual closing, coordinated with external accountants, auditors, and the AMF perimeter.
+      </div>
+    </div>
+    <div class="brief-cell">
+      <div class="brief-label" data-en="Mandate · 2" data-fr="Mandat · 2">Mandate · 2</div>
+      <div class="brief-value" data-en="Own prudential reporting" data-fr="Piloter le reporting prudentiel">Own prudential reporting</div>
+      <div class="brief-detail" data-en="Statutory audits across French and foreign subsidiaries, plus the regulated entities' prudential filings: ACPR, AMF, evolving EU framework." data-fr="Audits statutaires des entités françaises et filiales étrangères, et reporting prudentiel des entités régulées : ACPR, AMF, cadre européen en évolution.">
+        Statutory audits across French and foreign subsidiaries, plus the regulated entities' prudential filings: ACPR, AMF, evolving EU framework.
+      </div>
+    </div>
+    <div class="brief-cell">
+      <div class="brief-label" data-en="Mandate · 3" data-fr="Mandat · 3">Mandate · 3</div>
+      <div class="brief-value" data-en="Manage cash" data-fr="Piloter le cash">Manage cash</div>
+      <div class="brief-detail" data-en="Invoicing and collection, working capital, budget construction, multi-geography forecasting, across EUR, USD, GBP, CHF and a growing perimeter." data-fr="Facturation et recouvrement, BFR, construction budgétaire, prévisions multi-géographies, en EUR, USD, GBP, CHF et un périmètre qui s'élargit.">
+        Invoicing and collection, working capital, budget construction, multi-geography forecasting, across EUR, USD, GBP, CHF and a growing perimeter.
+      </div>
+    </div>
+    <div class="brief-cell">
+      <div class="brief-label" data-en="Mandate · 4" data-fr="Mandat · 4">Mandate · 4</div>
+      <div class="brief-value" data-en="Build the controls" data-fr="Bâtir les contrôles">Build the controls</div>
+      <div class="brief-detail" data-en="First-line controls against fraud, errors, late payments. Processes that scale as the group enters new markets, leveraging AI and automation aggressively." data-fr="Contrôles de premier niveau contre fraude, erreurs, retards de paiement. Processus qui passent à l'échelle à mesure que le groupe entre sur de nouveaux marchés, en exploitant l'IA et l'automatisation.">
+        First-line controls against fraud, errors, late payments. Processes that scale as the group enters new markets, leveraging AI and automation aggressively.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 2: THE CLIENT VIEW DASHBOARD ─── -->
+<section id="dashboard">
+  <div class="section-tag" data-en="02 · The Build" data-fr="02 · La Construction">02 · The Build</div>
+  <h2 data-en="A treasury client view, the way a&nbsp;<em>Spiko customer</em>&nbsp;would actually use it." data-fr="Une console de trésorerie, comme un&nbsp;<em>client Spiko</em>&nbsp;l'utiliserait vraiment.">A treasury client view, the way a&nbsp;<em>Spiko customer</em>&nbsp;would actually use it.</h2>
+  <p class="section-lede" data-en="A realistic mockup of a Spiko B2B customer running treasury across the four Spiko funds. The view I built surfaces what tokenized MMFs actually require: NAV-to-ledger reconciliation, on-chain vs off-chain matching, fee accrual at 0.23% prorated daily, and segregated client fund posture under L522-17 / L526-32 / L533-10 of the French Monetary and Financial Code." data-fr="Une maquette réaliste d'un client B2B Spiko qui pilote sa trésorerie à travers les quatre fonds Spiko. La vue que j'ai construite remonte ce que les MMF tokenisés exigent vraiment : réconciliation NAV / grand livre, matching on-chain vs off-chain, accrual des frais à 0,23% prorata quotidien, et posture de ségrégation des fonds clients au titre des articles L522-17 / L526-32 / L533-10 du Code monétaire et financier.">
+    A realistic mockup of a Spiko B2B customer running treasury across the four Spiko funds. The view I built surfaces what tokenized MMFs actually require: NAV-to-ledger reconciliation, on-chain vs off-chain matching, fee accrual at 0.23% prorated daily, and segregated client fund posture under L522-17 / L526-32 / L533-10 of the French Monetary and Financial Code.
+  </p>
+
+  <div class="dash">
+    <div class="dash-head">
+      <div class="dash-title" data-en="Atlas Capital · Treasury Console" data-fr="Atlas Capital · Console Trésorerie">Atlas Capital · Treasury Console</div>
+      <div class="dash-meta">
+        <span class="pulse"></span>
+        <span data-en="LIVE · 14 NOV 2026 · 09:42 CET" data-fr="LIVE · 14 NOV 2026 · 09H42 CET">LIVE · 14 NOV 2026 · 09:42 CET</span>
+      </div>
+    </div>
+
+    <div class="balances">
+      <div class="bal-cell">
+        <div class="bal-flag">EUR · Spiko Euro</div>
+        <div class="bal-amount">€ 4,820,140</div>
+        <div class="bal-yield">2.86% net · €378 today</div>
+      </div>
+      <div class="bal-cell">
+        <div class="bal-flag">USD · Spiko Dollar</div>
+        <div class="bal-amount">$ 1,945,308</div>
+        <div class="bal-yield">4.21% net · $224 today</div>
+      </div>
+      <div class="bal-cell">
+        <div class="bal-flag">GBP · Spiko Pound</div>
+        <div class="bal-amount">£ 712,455</div>
+        <div class="bal-yield">3.94% net · £77 today</div>
+      </div>
+      <div class="bal-cell">
+        <div class="bal-flag">CHF · Spiko Swiss Franc</div>
+        <div class="bal-amount">₣ 280,000</div>
+        <div class="bal-yield">0.62% net · ₣ 5 today</div>
+      </div>
+    </div>
+
+    <div class="dash-row">
+      <div class="dash-block">
+        <h4 data-en="Operational ledger · Last 6 events" data-fr="Journal opérationnel · 6 dernières opérations">Operational ledger · Last 6 events</h4>
+        <div class="ledger">
+          <div class="ledger-row">
+            <span class="ledger-date">14/11</span>
+            <span class="ledger-desc" data-en="NAV refresh · CACEIS oracle · 4 funds" data-fr="MAJ NAV · oracle CACEIS · 4 fonds">NAV refresh · CACEIS oracle · 4 funds</span>
+            <span class="ledger-amt">+€684</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-date">14/11</span>
+            <span class="ledger-desc" data-en="Subscription · USDC → EUR T-Bills" data-fr="Souscription · USDC → EUR T-Bills">Subscription · USDC → EUR T-Bills</span>
+            <span class="ledger-amt">+€120,000</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-date">13/11</span>
+            <span class="ledger-desc" data-en="Redemption · 4-eyes · T+0 fiat" data-fr="Rachat · 4 yeux · T+0 fiat">Redemption · 4-eyes · T+0 fiat</span>
+            <span class="ledger-amt neg">−€85,000</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-date">13/11</span>
+            <span class="ledger-desc" data-en="Mgmt fee accrual · 0.23% prorata" data-fr="Accrual frais gestion · 0,23% prorata">Mgmt fee accrual · 0.23% prorata</span>
+            <span class="ledger-amt neg">−€121</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-date">12/11</span>
+            <span class="ledger-desc" data-en="On-chain registry vs CACEIS · matched" data-fr="Registre on-chain vs CACEIS · concordant">On-chain registry vs CACEIS · matched</span>
+            <span class="ledger-amt">✓</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-date">12/11</span>
+            <span class="ledger-desc" data-en="WAM 38d · WAL 64d · within MMFR limits" data-fr="WAM 38j · WAL 64j · dans limites MMFR">WAM 38d · WAL 64d · within MMFR limits</span>
+            <span class="ledger-amt">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-block">
+        <h4 data-en="First-line controls · Today" data-fr="Contrôles de 1er niveau · Aujourd'hui">First-line controls · Today</h4>
+        <ul class="controls-list">
+          <li>
+            <span data-en="On-chain ↔ CACEIS registry tie-out" data-fr="Tie-out registre on-chain ↔ CACEIS">On-chain ↔ CACEIS registry tie-out</span>
+            <span class="control-status status-ok">OK</span>
+          </li>
+          <li>
+            <span data-en="MMFR liquidity ratios · WAM/WAL" data-fr="Ratios liquidité MMFR · WAM/WAL">MMFR liquidity ratios · WAM/WAL</span>
+            <span class="control-status status-ok">OK</span>
+          </li>
+          <li>
+            <span data-en="Client fund segregation (L533-10)" data-fr="Ségrégation fonds clients (L533-10)">Client fund segregation (L533-10)</span>
+            <span class="control-status status-ok">OK</span>
+          </li>
+          <li>
+            <span data-en="4-eyes redemption approvals" data-fr="Validations rachat (4 yeux)">4-eyes redemption approvals</span>
+            <span class="control-status status-ok">3/3</span>
+          </li>
+          <li>
+            <span data-en="K-AUM exposure vs IFR threshold" data-fr="Exposition K-AUM vs seuil IFR">K-AUM exposure vs IFR threshold</span>
+            <span class="control-status status-ok">OK</span>
+          </li>
+          <li>
+            <span data-en="ESMA Art. 37 quarterly reporting" data-fr="Reporting trimestriel Art. 37 ESMA">ESMA Art. 37 quarterly reporting</span>
+            <span class="control-status status-pending">D-3</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 3: HOW I'D RUN THE CLOSE ─── -->
+<section>
+  <div class="section-tag" data-en="03 · The Close" data-fr="03 · La Clôture">03 · The Close</div>
+  <h2 data-en="A 5-day close, designed for a&nbsp;<em>regulated, multi-entity</em>&nbsp;group." data-fr="Une clôture en 5 jours, pensée pour un&nbsp;<em>groupe régulé multi-entités</em>.">A 5-day close, designed for a&nbsp;<em>regulated, multi-entity</em>&nbsp;group.</h2>
+  <p class="section-lede" data-en="At KNR I run a multi-entity close across two jurisdictions and three currencies. Below is the sequence I'd propose for Spiko, adapted to the AMF/ACPR perimeter and the foreign subsidiaries roadmap." data-fr="Chez KNR je tiens une clôture multi-entités sur deux juridictions et trois devises. Voici la séquence que je proposerais pour Spiko, adaptée au périmètre AMF/ACPR et à la trajectoire d'expansion internationale.">
+    At KNR I run a multi-entity close across two jurisdictions and three currencies. Below is the sequence I'd propose for Spiko, adapted to the AMF/ACPR perimeter and the foreign subsidiaries roadmap.
+  </p>
+
+  <div class="close-flow">
+    <div class="close-day">
+      <div class="close-day-num">D+1</div>
+      <div class="close-day-label" data-en="Cut-off" data-fr="Cut-off">Cut-off</div>
+      <div class="close-day-task">
+        <strong data-en="Hard close" data-fr="Clôture stricte">Hard close</strong>
+        <span data-en="Bank rec, FX revaluation, on-chain registry vs CACEIS NAV tie-out across EUR/USD/GBP/CHF, BNP Paribas interest accrual matched, intercos flagged." data-fr="Rapprochement bancaire, réévaluation FX, registre on-chain vs NAV CACEIS sur EUR/USD/GBP/CHF, accrual intérêts BNP Paribas, intercos identifiées.">Bank rec, FX revaluation, on-chain registry vs CACEIS NAV tie-out across EUR/USD/GBP/CHF, BNP Paribas interest accrual matched, intercos flagged.</span>
+      </div>
+    </div>
+    <div class="close-day">
+      <div class="close-day-num">D+2</div>
+      <div class="close-day-label" data-en="Accruals" data-fr="Accruals">Accruals</div>
+      <div class="close-day-task">
+        <strong data-en="Books closed" data-fr="Comptes arrêtés">Books closed</strong>
+        <span data-en="Mgmt fee revenue recognition (0.23% × daily AUM × 4 funds), Amundi sub-advisor fee split, payroll, French CIT/VAT, audit-ready TB per entity." data-fr="Reconnaissance revenu (0,23% × AUM quotidien × 4 fonds), split frais sous-conseil Amundi, paie, IS/TVA française, balance auditable par entité.">Mgmt fee revenue recognition (0.23% × daily AUM × 4 funds), Amundi sub-advisor fee split, payroll, French CIT/VAT, audit-ready TB per entity.</span>
+      </div>
+    </div>
+    <div class="close-day">
+      <div class="close-day-num">D+3</div>
+      <div class="close-day-label" data-en="Consolidation" data-fr="Consolidation">Consolidation</div>
+      <div class="close-day-task">
+        <strong data-en="Group view" data-fr="Vue groupe">Group view</strong>
+        <span data-en="Intercompany elims, FX translation, consolidated P&amp;L and balance sheet, variance bridge vs budget." data-fr="Élims intercos, conversion FX, P&amp;L et bilan consolidés, bridge écart vs budget.">Intercompany elims, FX translation, consolidated P&amp;L and balance sheet, variance bridge vs budget.</span>
+      </div>
+    </div>
+    <div class="close-day">
+      <div class="close-day-num">D+4</div>
+      <div class="close-day-label" data-en="Reporting" data-fr="Reporting">Reporting</div>
+      <div class="close-day-task">
+        <strong data-en="Pack out" data-fr="Pack diffusé">Pack out</strong>
+        <span data-en="Mgmt pack, IFR own funds vs FOR / K-AUM / K-CMH, ESMA MMF Art. 37 quarterly draft, ACPR/AMF prudential template, PwC audit prep file." data-fr="Pack management, fonds propres IFR vs FOR / K-AUM / K-CMH, brouillon trimestriel ESMA Art. 37, template prudentiel ACPR/AMF, dossier prep audit PwC.">Mgmt pack, IFR own funds vs FOR / K-AUM / K-CMH, ESMA MMF Art. 37 quarterly draft, ACPR/AMF prudential template, PwC audit prep file.</span>
+      </div>
+    </div>
+    <div class="close-day">
+      <div class="close-day-num">D+5</div>
+      <div class="close-day-label" data-en="Review" data-fr="Revue">Review</div>
+      <div class="close-day-task">
+        <strong data-en="Loop closed" data-fr="Boucle fermée">Loop closed</strong>
+        <span data-en="Post-close review with Head of Finance, control exceptions log, process improvements queued for next cycle." data-fr="Revue post-clôture avec le Head of Finance, journal des exceptions, axes d'amélioration pour le cycle suivant.">Post-close review with Head of Finance, control exceptions log, process improvements queued for next cycle.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 4: CASH FORECAST ─── -->
+<section>
+  <div class="section-tag" data-en="04 · The Forecast" data-fr="04 · La Prévision">04 · The Forecast</div>
+  <h2 data-en="A rolling 12-month cash forecast, by&nbsp;<em>currency</em>." data-fr="Une prévision de trésorerie 12 mois glissants, par&nbsp;<em>devise</em>.">A rolling 12-month cash forecast, by&nbsp;<em>currency</em>.</h2>
+  <p class="section-lede" data-en="At KNR I built a rolling 12-month cash forecast that became the executive committee's primary planning tool. For Spiko, the same structure, but stratified by currency, with AUM-linked revenue and prudential capital requirements layered in." data-fr="Chez KNR j'ai construit une prévision de trésorerie 12 mois glissants devenue l'outil de pilotage principal du comité de direction. Pour Spiko, la même architecture, mais stratifiée par devise, avec le revenu indexé sur l'AUM et les exigences de capital prudentiel intégrés.">
+    At KNR I built a rolling 12-month cash forecast that became the executive committee's primary planning tool. For Spiko, the same structure, but stratified by currency, with AUM-linked revenue and prudential capital requirements layered in.
+  </p>
+
+  <div class="forecast-card">
+    <div class="forecast-head">
+      <div class="forecast-title" data-en="Group cash position · 12-month outlook (illustrative)" data-fr="Position de trésorerie groupe · Vue 12 mois (illustratif)">Group cash position · 12-month outlook (illustrative)</div>
+      <div class="forecast-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#0A1F44"></span>EUR</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#2D6A6A"></span>USD</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#C9A961"></span>GBP</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#DCC68A"></span>CHF</div>
+      </div>
+    </div>
+
+    <svg class="chart-svg" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+      <!-- Y axis grid -->
+      <g stroke="rgba(10, 31, 68, 0.08)" stroke-width="1">
+        <line x1="60" y1="40" x2="880" y2="40"/>
+        <line x1="60" y1="100" x2="880" y2="100"/>
+        <line x1="60" y1="160" x2="880" y2="160"/>
+        <line x1="60" y1="220" x2="880" y2="220"/>
+        <line x1="60" y1="280" x2="880" y2="280"/>
+      </g>
+      <!-- Y labels -->
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#3A4A6B" text-anchor="end">
+        <text x="50" y="44">€10M</text>
+        <text x="50" y="104">€8M</text>
+        <text x="50" y="164">€6M</text>
+        <text x="50" y="224">€4M</text>
+        <text x="50" y="284">€2M</text>
+        <text x="50" y="324">€0</text>
+      </g>
+      <!-- X axis -->
+      <line x1="60" y1="320" x2="880" y2="320" stroke="#0A1F44" stroke-width="1.5"/>
+      <!-- X labels -->
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#3A4A6B" text-anchor="middle">
+        <text x="95" y="340">Nov</text>
+        <text x="163" y="340">Dec</text>
+        <text x="231" y="340">Jan</text>
+        <text x="299" y="340">Feb</text>
+        <text x="367" y="340">Mar</text>
+        <text x="435" y="340">Apr</text>
+        <text x="503" y="340">May</text>
+        <text x="571" y="340">Jun</text>
+        <text x="639" y="340">Jul</text>
+        <text x="707" y="340">Aug</text>
+        <text x="775" y="340">Sep</text>
+        <text x="843" y="340">Oct</text>
+      </g>
+
+      <!-- Stacked area: CHF (top of stack, light gold) -->
+      <path d="M 95,290 L 163,288 L 231,285 L 299,280 L 367,275 L 435,270 L 503,265 L 571,260 L 639,255 L 707,250 L 775,245 L 843,240 L 843,295 L 775,298 L 707,300 L 639,302 L 571,304 L 503,306 L 435,308 L 367,310 L 299,312 L 231,313 L 163,314 L 95,315 Z"
+            fill="#DCC68A" opacity="0.85"/>
+      <!-- GBP -->
+      <path d="M 95,260 L 163,255 L 231,248 L 299,240 L 367,232 L 435,224 L 503,216 L 571,208 L 639,200 L 707,192 L 775,184 L 843,176 L 843,240 L 775,245 L 707,250 L 639,255 L 571,260 L 503,265 L 435,270 L 367,275 L 299,280 L 231,285 L 163,288 L 95,290 Z"
+            fill="#C9A961" opacity="0.9"/>
+      <!-- USD -->
+      <path d="M 95,210 L 163,200 L 231,188 L 299,175 L 367,162 L 435,150 L 503,138 L 571,126 L 639,114 L 707,102 L 775,90 L 843,80 L 843,176 L 775,184 L 707,192 L 639,200 L 571,208 L 503,216 L 435,224 L 367,232 L 299,240 L 231,248 L 163,255 L 95,260 Z"
+            fill="#2D6A6A" opacity="0.9"/>
+      <!-- EUR -->
+      <path d="M 95,150 L 163,135 L 231,118 L 299,100 L 367,82 L 435,68 L 503,55 L 571,46 L 639,40 L 707,38 L 775,38 L 843,40 L 843,80 L 775,90 L 707,102 L 639,114 L 571,126 L 503,138 L 435,150 L 367,162 L 299,175 L 231,188 L 163,200 L 95,210 Z"
+            fill="#0A1F44" opacity="0.95"/>
+
+      <!-- Annotations -->
+      <line x1="571" y1="46" x2="571" y2="20" stroke="#C9A961" stroke-width="1" stroke-dasharray="2,3"/>
+      <circle cx="571" cy="46" r="4" fill="#C9A961" stroke="#FAF7F0" stroke-width="2"/>
+      <text x="575" y="18" font-family="JetBrains Mono, monospace" font-size="10" fill="#C9A961" font-weight="600">K-AUM headroom: 18%</text>
+
+      <line x1="775" y1="90" x2="775" y2="60" stroke="#2D6A6A" stroke-width="1" stroke-dasharray="2,3"/>
+      <circle cx="775" cy="90" r="4" fill="#2D6A6A" stroke="#FAF7F0" stroke-width="2"/>
+      <text x="775" y="55" font-family="JetBrains Mono, monospace" font-size="10" fill="#2D6A6A" font-weight="600" text-anchor="middle">USD K-CMH ramp</text>
+    </svg>
+
+    <p style="margin-top:24px; font-size:13px; color: var(--ink-soft); line-height:1.55; max-width: 720px;" data-en="<strong style='color:var(--navy)'>How I'd build it for Spiko:</strong> driver-based. Top line = AUM × 23 bps mgmt fee, accrued daily, currency-stratified. OPEX driven by FOR (¼ of annual fixed overheads, the IFR floor). Capital headroom = own funds vs the higher of FOR / PMR (€750K) / K-AUM + K-CMH + K-ASA. Stablecoin float and BNP Paribas counterparty interest layered separately. Re-forecast monthly. Rate sensitivities at ±50bps and ±100bps." data-fr="<strong style='color:var(--navy)'>Comment je le construirais pour Spiko :</strong> piloté par drivers. Chiffre d'affaires = AUM × 23 bps frais de gestion, accrual quotidien, stratifié par devise. OPEX piloté par le FOR (¼ des frais fixes annuels, le plancher IFR). Marge fonds propres = own funds vs le plus élevé entre FOR / PMR (750K€) / K-AUM + K-CMH + K-ASA. Float stablecoin et intérêts contrepartie BNP Paribas isolés. Re-forecast mensuel. Sensibilités taux à ±50bps et ±100bps.">
+      <strong style="color:var(--navy)">How I'd build it for Spiko:</strong> driver-based. Top line = AUM × 23 bps mgmt fee, accrued daily, currency-stratified. OPEX driven by FOR (¼ of annual fixed overheads, the IFR floor). Capital headroom = own funds vs the higher of FOR / PMR (€750K) / K-AUM + K-CMH + K-ASA. Stablecoin float and BNP Paribas counterparty interest layered separately. Re-forecast monthly. Rate sensitivities at ±50bps and ±100bps.
+    </p>
+  </div>
+</section>
+
+<!-- ─── SECTION 5: AI / AUTOMATION STACK ─── -->
+<section>
+  <div class="section-tag" data-en="05 · The Stack" data-fr="05 · La Stack">05 · The Stack</div>
+  <h2 data-en="Lean by design.&nbsp;<em>AI-augmented</em>&nbsp;by intent." data-fr="Léger par conception.&nbsp;<em>Augmenté par l'IA</em>&nbsp;par choix.">Lean by design.&nbsp;<em>AI-augmented</em>&nbsp;by intent.</h2>
+  <p class="section-lede" data-en="The JD says: 'leverage AI and automation aggressively so the finance function stays lean.' Here's the stack I'd argue for: pragmatic, auditable, defensible to your CAC and the AMF." data-fr="La fiche de poste dit : « exploiter l'IA et l'automatisation pour que la fonction finance reste légère ». Voici la stack que je défendrais : pragmatique, auditable, soutenable face à vos CAC et à l'AMF.">
+    The JD says: "leverage AI and automation aggressively so the finance function stays lean." Here's the stack I'd argue for: pragmatic, auditable, defensible to your CAC and the AMF.
+  </p>
+
+  <div class="stack-grid">
+    <div class="stack-card">
+      <div class="stack-num">01</div>
+      <div class="stack-title" data-en="Close acceleration" data-fr="Accélération clôture">Close acceleration</div>
+      <div class="stack-desc" data-en="Three-way daily rec: BNP Paribas SWIFT/EBICS feed vs CACEIS NAV vs on-chain registry. Breaks pushed to a queue, AMF audit trail preserved for PwC. Cuts the close from 7 days to 4." data-fr="Réconciliation tripartite quotidienne : flux BNP Paribas SWIFT/EBICS vs NAV CACEIS vs registre on-chain. Écarts en file d'attente, piste d'audit AMF conservée pour PwC. Clôture passée de 7 jours à 4.">
+        Three-way daily rec: BNP Paribas SWIFT/EBICS feed vs CACEIS NAV vs on-chain registry. Breaks pushed to a queue, AMF audit trail preserved for PwC. Cuts the close from 7 days to 4.
+      </div>
+      <div class="stack-tools">
+        <span>Pennylane</span><span>Python</span><span>Spiko API</span><span>EBICS</span>
+      </div>
+    </div>
+
+    <div class="stack-card">
+      <div class="stack-num">02</div>
+      <div class="stack-title" data-en="Reporting on rails" data-fr="Reporting industrialisé">Reporting on rails</div>
+      <div class="stack-desc" data-en="One source of truth feeds three outputs: mgmt pack, IFR own funds calc (FOR / K-AUM / K-CMH / K-ASA), ESMA MMF Art. 37 quarterly. Each field traceable to its source row. CAC opens the file and finds the audit trail already there." data-fr="Une seule source alimente trois sorties : pack management, calcul fonds propres IFR (FOR / K-AUM / K-CMH / K-ASA), trimestriel ESMA MMF Art. 37. Chaque champ traçable à sa ligne source. Le CAC ouvre le fichier et trouve la piste d'audit déjà en place.">
+        One source of truth feeds three outputs: mgmt pack, IFR own funds calc (FOR / K-AUM / K-CMH / K-ASA), ESMA MMF Art. 37 quarterly. Each field traceable to its source row. CAC opens the file and finds the audit trail already there.
+      </div>
+      <div class="stack-tools">
+        <span>Power BI</span><span>SQL</span><span>Excel + Power Query</span>
+      </div>
+    </div>
+
+    <div class="stack-card">
+      <div class="stack-num">03</div>
+      <div class="stack-title" data-en="Controls as code" data-fr="Contrôles automatisés">Controls as code</div>
+      <div class="stack-desc" data-en="Hard-coded checks on what regulators care about: client fund segregation under L533-10, MMFR liquidity ratios (WAM, WAL, daily/weekly maturing assets), 4-eyes for redemptions, payment thresholds. AI confined to anomaly flagging and narrative drafting, never to control logic." data-fr="Contrôles codés en dur sur ce qui compte pour le régulateur : ségrégation des fonds clients (L533-10), ratios de liquidité MMFR (WAM, WAL, actifs à maturité quotidienne/hebdomadaire), 4 yeux pour les rachats, seuils de paiement. IA cantonnée à la détection d'anomalies et à la rédaction de commentaires, jamais à la logique de contrôle.">
+        Hard-coded checks on what regulators care about: client fund segregation under L533-10, MMFR liquidity ratios (WAM, WAL, daily/weekly maturing assets), 4-eyes for redemptions, payment thresholds. AI confined to anomaly flagging and narrative drafting, never to control logic.
+      </div>
+      <div class="stack-tools">
+        <span>Python</span><span>LLMs (curated)</span><span>Audit logs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 6: KNR PARALLELS ─── -->
+<section>
+  <div class="section-tag" data-en="06 · The Parallels" data-fr="06 · Les Parallèles">06 · The Parallels</div>
+  <h2 data-en="Different industry. Same&nbsp;<em>operating reality</em>." data-fr="Industrie différente. Même&nbsp;<em>réalité opérationnelle</em>.">Different industry. Same&nbsp;<em>operating reality</em>.</h2>
+  <p class="section-lede" data-en="KNR is a cross-border SA/DRC import &amp; distribution group: three legal entities, two jurisdictions, three currencies (ZAR/USD/EUR), daily multi-bank treasury, statutory close, scaling controls. The vocabulary changes for Spiko. The work doesn't." data-fr="KNR est un groupe d'import-distribution SA/DRC : trois entités, deux juridictions, trois devises (ZAR/USD/EUR), trésorerie multi-banques quotidienne, clôture statutaire, contrôles à l'échelle. Le vocabulaire change pour Spiko. Le travail, non.">
+    KNR is a cross-border SA/DRC import &amp; distribution group: three legal entities, two jurisdictions, three currencies (ZAR/USD/EUR), daily multi-bank treasury, statutory close, scaling controls. The vocabulary changes for Spiko. The work doesn't.
+  </p>
+
+  <div class="parallel-table">
+    <div class="parallel-row head">
+      <div class="parallel-cell" data-en="At KNR (today)" data-fr="Chez KNR (aujourd'hui)">At KNR (today)</div>
+      <div class="parallel-arrow">→</div>
+      <div class="parallel-cell" data-en="At Spiko (mapped)" data-fr="Chez Spiko (transposé)">At Spiko (mapped)</div>
+    </div>
+    <div class="parallel-row">
+      <div class="parallel-cell">
+        <strong data-en="3 entities, 2 jurisdictions" data-fr="3 entités, 2 juridictions">3 entities, 2 jurisdictions</strong>
+        <span data-en="South Africa &amp; DRC, different tax codes, banking realities, audit standards." data-fr="Afrique du Sud &amp; RDC, codes fiscaux, banques et normes d'audit différents.">South Africa &amp; DRC, different tax codes, banking realities, audit standards.</span>
+      </div>
+      <div class="parallel-arrow">→</div>
+      <div class="parallel-cell">
+        <strong data-en="French + foreign subsidiaries" data-fr="Entités françaises + filiales étrangères">French + foreign subsidiaries</strong>
+        <span data-en="AMF/ACPR perimeter + new EU markets: same multi-jurisdiction muscle, formalised regulatory layer on top." data-fr="Périmètre AMF/ACPR + nouveaux marchés EU : même réflexe multi-juridictions, couche réglementaire formalisée par-dessus.">AMF/ACPR perimeter + new EU markets: same multi-jurisdiction muscle, formalised regulatory layer on top.</span>
+      </div>
+    </div>
+    <div class="parallel-row">
+      <div class="parallel-cell">
+        <strong data-en="Daily ZAR/USD/EUR treasury" data-fr="Trésorerie quotidienne ZAR/USD/EUR">Daily ZAR/USD/EUR treasury</strong>
+        <span data-en="Multi-bank flows, FX exposure, ~30% reduction in transfer fees and FX margin (~€18K/yr)." data-fr="Flux multi-banques, exposition FX, ~30% de réduction des frais de transfert et marge FX (~18K€/an).">Multi-bank flows, FX exposure, ~30% reduction in transfer fees and FX margin (~€18K/yr).</span>
+      </div>
+      <div class="parallel-arrow">→</div>
+      <div class="parallel-cell">
+        <strong data-en="EUR/USD/GBP/CHF group cash" data-fr="Cash groupe EUR/USD/GBP/CHF">EUR/USD/GBP/CHF group cash</strong>
+        <span data-en="Same instinct for FX cost control, sized to a fintech treasury rather than an importer's." data-fr="Même réflexe sur le coût FX, calibré pour la trésorerie d'une fintech plutôt que d'un importateur.">Same instinct for FX cost control, sized to a fintech treasury rather than an importer's.</span>
+      </div>
+    </div>
+    <div class="parallel-row">
+      <div class="parallel-cell">
+        <strong data-en="Rolling 12-month forecast" data-fr="Prévision 12 mois glissants">Rolling 12-month forecast</strong>
+        <span data-en="Built from scratch. Adopted as the executive committee's primary planning tool." data-fr="Construite de zéro. Adoptée comme outil de pilotage principal du comité de direction.">Built from scratch. Adopted as the executive committee's primary planning tool.</span>
+      </div>
+      <div class="parallel-arrow">→</div>
+      <div class="parallel-cell">
+        <strong data-en="Group cash forecast, by currency" data-fr="Prévision groupe par devise">Group cash forecast, by currency</strong>
+        <span data-en="Stratified by EUR/USD/GBP/CHF, AUM-linked revenue drivers, prudential capital integrated." data-fr="Stratifiée par EUR/USD/GBP/CHF, drivers de revenu indexés sur l'AUM, capital prudentiel intégré.">Stratified by EUR/USD/GBP/CHF, AUM-linked revenue drivers, prudential capital integrated.</span>
+      </div>
+    </div>
+    <div class="parallel-row">
+      <div class="parallel-cell">
+        <strong data-en="10% gross margin uplift" data-fr="+10% de marge brute">10% gross margin uplift</strong>
+        <span data-en="~€13K/month through pricing discipline. 25% overhead reduction (~€12K/yr) via supplier renegotiation." data-fr="~13K€/mois via discipline tarifaire. -25% de frais généraux (~12K€/an) via renégociation fournisseurs.">~€13K/month through pricing discipline. 25% overhead reduction (~€12K/yr) via supplier renegotiation.</span>
+      </div>
+      <div class="parallel-arrow">→</div>
+      <div class="parallel-cell">
+        <strong data-en="Same instinct, applied to 23 bps × AUM" data-fr="Même réflexe, appliqué à 23 bps × AUM">Same instinct, applied to 23 bps × AUM</strong>
+        <span data-en="At Spiko's fee structure, every basis point of OPEX leakage costs €120K per €1bn AUM. Same vendor and pricing discipline, sized for a regulated fintech rather than an importer." data-fr="À la structure tarifaire de Spiko, chaque point de base de fuite OPEX coûte 120K€ par milliard d'AUM. Même discipline fournisseur et tarifaire, calibrée pour une fintech régulée plutôt qu'un importateur.">At Spiko's fee structure, every basis point of OPEX leakage costs €120K per €1bn AUM. Same vendor and pricing discipline, sized for a regulated fintech rather than an importer.</span>
+      </div>
+    </div>
+    <div class="parallel-row">
+      <div class="parallel-cell">
+        <strong data-en="Built &amp; deployed 14 platforms" data-fr="14 plateformes conçues &amp; déployées">Built &amp; deployed 14 platforms</strong>
+        <span data-en="Treasury consoles, cash forecasts, finance ops dashboards: bespoke, in-house, shipped." data-fr="Consoles de trésorerie, prévisions cash, dashboards finance ops : sur-mesure, en interne, livrées.">Treasury consoles, cash forecasts, finance ops dashboards: bespoke, in-house, shipped.</span>
+      </div>
+      <div class="parallel-arrow">→</div>
+      <div class="parallel-cell">
+        <strong data-en="A finance function that ships" data-fr="Une fonction finance qui livre">A finance function that ships</strong>
+        <span data-en="Bring the muscle of building tools, not waiting for them. Aligned with Spiko's culture of internalising the value chain." data-fr="Apporter le muscle de construire ses outils, pas de les attendre. Aligné avec la culture Spiko d'internalisation de la chaîne de valeur.">Bring the muscle of building tools, not waiting for them. Aligned with Spiko's culture of internalising the value chain.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 7: THREE PROBLEMS ─── -->
+<section>
+  <div class="section-tag" data-en="07 · The Problems" data-fr="07 · Les Problèmes">07 · The Problems</div>
+  <h2 data-en="Three problems I'd put on the table&nbsp;<em>in week one</em>." data-fr="Trois problèmes que je mettrais sur la table&nbsp;<em>dès la première semaine</em>.">Three problems I'd put on the table&nbsp;<em>in week one</em>.</h2>
+  <p class="section-lede" data-en="Not generalities. Three concrete operational issues that come with running a regulated, multi-currency, tokenized-fund group at Spiko's stage. Each one is named, sized, and matched to a tactic I'd run. This is the conversation I'd want with the Head of Finance on day one." data-fr="Pas des généralités. Trois enjeux opérationnels concrets qui viennent avec le pilotage d'un groupe régulé, multi-devises, à fonds tokenisés au stade actuel de Spiko. Chacun est nommé, dimensionné, et matché à une tactique. C'est la conversation que je voudrais avoir avec le Head of Finance dès le premier jour.">
+    Not generalities. Three concrete operational issues that come with running a regulated, multi-currency, tokenized-fund group at Spiko's stage. Each one is named, sized, and matched to a tactic I'd run. This is the conversation I'd want with the Head of Finance on day one.
+  </p>
+
+  <div class="problems-grid">
+
+    <!-- PROBLEM 1 -->
+    <div class="problem-card">
+      <div class="problem-num">01</div>
+      <div class="problem-body">
+        <div class="problem-tag" data-en="Reconciliation risk" data-fr="Risque de réconciliation">Reconciliation risk</div>
+        <div class="problem-title" data-en="The on-chain registry, the CACEIS NAV, and the SWIFT/EBICS feed don't always agree at the exact same minute." data-fr="Le registre on-chain, la NAV CACEIS, et le flux SWIFT/EBICS ne tombent pas toujours d'accord à la même minute.">
+          The on-chain registry, the CACEIS NAV, and the SWIFT/EBICS feed don't always agree at the exact same minute.
+        </div>
+        <div class="problem-section">
+          <div class="problem-label" data-en="Why it matters" data-fr="Pourquoi ça compte">Why it matters</div>
+          <div class="problem-text ink-soft" data-en="Tokenized MMFs introduce a reconciliation surface traditional funds don't have: smart-contract registry, off-chain custodian record, fiat banking layer. A drift of even a few minutes between any two creates an audit exception the AMF and PwC will both want explained. Stablecoin in / fiat out widens the window further." data-fr="Les MMF tokenisés introduisent une surface de réconciliation absente des fonds classiques : registre smart-contract, registre off-chain du dépositaire, couche bancaire fiat. Un décalage même de quelques minutes entre deux d'entre eux crée une exception d'audit que l'AMF comme PwC voudront expliquée. Stablecoin en entrée / fiat en sortie élargit encore la fenêtre.">
+            Tokenized MMFs introduce a reconciliation surface traditional funds don't have: smart-contract registry, off-chain custodian record, fiat banking layer. A drift of even a few minutes between any two creates an audit exception the AMF and PwC will both want explained. Stablecoin in / fiat out widens the window further.
+          </div>
+        </div>
+        <div class="problem-section">
+          <div class="problem-label" data-en="What I'd ship" data-fr="Ce que je livrerais">What I'd ship</div>
+          <div class="problem-text" data-en="A daily three-way tie-out (chain ↔ CACEIS ↔ banking) with a documented break-resolution playbook. Auto-flagging on >€1K or >5min variance. Exception register that PwC can read directly. The same logic I run today at KNR for ZAR/USD/EUR daily reconciliation, sized for tokenized assets and four currencies." data-fr="Un tie-out tripartite quotidien (chaîne ↔ CACEIS ↔ banque) avec un playbook documenté de résolution des écarts. Auto-flag à partir de 1K€ ou 5min d'écart. Registre des exceptions lisible directement par PwC. La même logique que je tiens aujourd'hui chez KNR pour la réconciliation quotidienne ZAR/USD/EUR, calibrée pour les actifs tokenisés et quatre devises.">
+            A daily three-way tie-out (chain ↔ CACEIS ↔ banking) with a documented break-resolution playbook. Auto-flagging on >€1K or >5min variance. Exception register that PwC can read directly. The same logic I run today at KNR for ZAR/USD/EUR daily reconciliation, sized for tokenized assets and four currencies.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROBLEM 2 -->
+    <div class="problem-card">
+      <div class="problem-num">02</div>
+      <div class="problem-body">
+        <div class="problem-tag" data-en="Capital headroom" data-fr="Marge fonds propres">Capital headroom</div>
+        <div class="problem-title" data-en="At Spiko's growth rate, the Fixed Overheads Requirement and K-AUM both move every quarter, and so does the buffer." data-fr="Au rythme de croissance actuel, le FOR et le K-AUM bougent chaque trimestre, et le buffer aussi.">
+          At Spiko's growth rate, the Fixed Overheads Requirement and K-AUM both move every quarter, and so does the buffer.
+        </div>
+        <div class="problem-section">
+          <div class="problem-label" data-en="Why it matters" data-fr="Pourquoi ça compte">Why it matters</div>
+          <div class="problem-text ink-soft" data-en="As a Class 2 MiFID investment firm, Spiko's capital requirement is the higher of FOR (¼ annual fixed overheads), PMR (€750K), or the sum of K-factors. AUM crossing €1.2bn means K-AUM is climbing. Headcount and infra spend are climbing too, which moves FOR. Without a forward-looking capital model, the prudential buffer becomes a hindsight number, exactly when growth is fastest." data-fr="En tant qu'entreprise d'investissement MiFID de Classe 2, le besoin en fonds propres de Spiko est le plus élevé entre le FOR (¼ frais fixes annuels), le PMR (750K€), et la somme des K-factors. Avec l'AUM franchissant 1,2 Md€, le K-AUM grimpe. Effectifs et infra grimpent aussi, ce qui pousse le FOR. Sans un modèle prospectif de capital, le buffer prudentiel devient une donnée rétrospective, précisément quand la croissance est la plus rapide.">
+            As a Class 2 MiFID investment firm, Spiko's capital requirement is the higher of FOR (¼ annual fixed overheads), PMR (€750K), or the sum of K-factors. AUM crossing €1.2bn means K-AUM is climbing. Headcount and infra spend are climbing too, which moves FOR. Without a forward-looking capital model, the prudential buffer becomes a hindsight number, exactly when growth is fastest.
+          </div>
+        </div>
+        <div class="problem-section">
+          <div class="problem-label" data-en="What I'd ship" data-fr="Ce que je livrerais">What I'd ship</div>
+          <div class="problem-text" data-en="A live capital model: own funds vs FOR / PMR / K-factor sum, refreshed every month, projected 12 months out under three growth scenarios. Trigger thresholds at 80% / 90% / 95% of the binding constraint, owner attached to each. The Head of Finance walks into the next ACPR conversation with the buffer already known, not discovered." data-fr="Un modèle de capital vivant : fonds propres vs FOR / PMR / somme K-factors, rafraîchi mensuellement, projeté à 12 mois sous trois scénarios de croissance. Seuils de déclenchement à 80% / 90% / 95% de la contrainte mordante, avec un responsable attaché à chacun. Le Head of Finance arrive à la prochaine conversation ACPR avec le buffer déjà connu, pas découvert.">
+            A live capital model: own funds vs FOR / PMR / K-factor sum, refreshed every month, projected 12 months out under three growth scenarios. Trigger thresholds at 80% / 90% / 95% of the binding constraint, owner attached to each. The Head of Finance walks into the next ACPR conversation with the buffer already known, not discovered.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROBLEM 3 -->
+    <div class="problem-card">
+      <div class="problem-num">03</div>
+      <div class="problem-body">
+        <div class="problem-tag" data-en="Cross-border scaling" data-fr="Mise à l'échelle transfrontalière">Cross-border scaling</div>
+        <div class="problem-title" data-en="Going from one French entity to multiple foreign subsidiaries multiplies the audit, tax, and prudential surface non-linearly." data-fr="Passer d'une seule entité française à plusieurs filiales étrangères multiplie la surface audit, fiscale, et prudentielle de manière non linéaire.">
+          Going from one French entity to multiple foreign subsidiaries multiplies the audit, tax, and prudential surface non-linearly.
+        </div>
+        <div class="problem-section">
+          <div class="problem-label" data-en="Why it matters" data-fr="Pourquoi ça compte">Why it matters</div>
+          <div class="problem-text ink-soft" data-en="The JD references foreign subsidiaries already, and Spiko's Series A is funding European expansion. Each new jurisdiction adds: a local statutory audit, a local tax filing cadence, a local prudential reporting layer (UK FCA's IFPR mirrors IFR but isn't identical), local payroll and social charges. The risk is that finance becomes the bottleneck on country-launch decisions instead of the enabler." data-fr="La fiche de poste mentionne déjà des filiales étrangères, et la Série A finance l'expansion européenne. Chaque nouvelle juridiction ajoute : un audit statutaire local, un calendrier fiscal local, une couche de reporting prudentiel local (l'IFPR du FCA UK miroir de l'IFR mais pas identique), une paie et des charges sociales locales. Le risque, c'est que la finance devienne le goulet d'étranglement des décisions de lancement-pays au lieu d'en être le facilitateur.">
+            The JD references foreign subsidiaries already, and Spiko's Series A is funding European expansion. Each new jurisdiction adds: a local statutory audit, a local tax filing cadence, a local prudential reporting layer (UK FCA's IFPR mirrors IFR but isn't identical), local payroll and social charges. The risk is that finance becomes the bottleneck on country-launch decisions instead of the enabler.
+          </div>
+        </div>
+        <div class="problem-section">
+          <div class="problem-label" data-en="What I'd ship" data-fr="Ce que je livrerais">What I'd ship</div>
+          <div class="problem-text" data-en="A country-launch finance playbook: a one-page template per jurisdiction covering statutory cadence, audit firm, tax filings, prudential interlock, payroll provider, banking partner. Sequenced so the next launch needs three weeks of finance prep, not three months. I built the equivalent at KNR for the SA-DRC corridor; the muscle transposes." data-fr="Un playbook finance lancement-pays : un template d'une page par juridiction couvrant cadence statutaire, cabinet d'audit, déclarations fiscales, articulation prudentielle, prestataire paie, partenaire bancaire. Séquencé pour que le prochain lancement demande trois semaines de prep finance, pas trois mois. J'ai construit l'équivalent chez KNR pour le corridor SA-RDC ; le muscle se transpose.">
+            A country-launch finance playbook: a one-page template per jurisdiction covering statutory cadence, audit firm, tax filings, prudential interlock, payroll provider, banking partner. Sequenced so the next launch needs three weeks of finance prep, not three months. I built the equivalent at KNR for the SA-DRC corridor; the muscle transposes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── SECTION 8: 90-DAY PLAN ─── -->
+<section>
+  <div class="section-tag" data-en="08 · The 90 Days" data-fr="08 · Les 90 Jours">08 · The 90 Days</div>
+  <h2 data-en="What I'd ship in the first&nbsp;<em>90 days</em>." data-fr="Ce que je livrerais dans les&nbsp;<em>90 premiers jours</em>.">What I'd ship in the first&nbsp;<em>90 days</em>.</h2>
+  <p class="section-lede" data-en="Not a generic onboarding plan. Concrete deliverables, mapped to the JD's four mandates, defended on day one with the Head of Finance." data-fr="Pas un plan d'onboarding générique. Des livrables concrets, alignés sur les quatre mandats de la fiche de poste, défendus dès le premier jour avec le Head of Finance.">
+    Not a generic onboarding plan. Concrete deliverables, mapped to the JD's four mandates, defended on day one with the Head of Finance.
+  </p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when" data-en="Days 1-30 · Listen &amp; map" data-fr="Jours 1-30 · Écouter &amp; cartographier">Days 1-30 · Listen &amp; map</div>
+      <div class="tl-title" data-en="Inventory the close, the reporting, the controls, and the gaps." data-fr="Inventorier la clôture, le reporting, les contrôles, et les écarts.">Inventory the close, the reporting, the controls, and the gaps.</div>
+      <div class="tl-desc" data-en="Sit with the external accountants, auditors, and tax advisors. Walk every entity's books. Document every control already in place, and every one that should be. Deliverable: gap memo + prioritisation." data-fr="M'asseoir avec les experts-comptables externes, CAC et conseils fiscaux. Parcourir les comptes de chaque entité. Documenter chaque contrôle existant, et chaque contrôle manquant. Livrable : note d'écart + priorisation.">
+        Sit with the external accountants, auditors, and tax advisors. Walk every entity's books. Document every control already in place, and every one that should be. Deliverable: gap memo + prioritisation.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when" data-en="Days 30-60 · Tighten the close" data-fr="Jours 30-60 · Resserrer la clôture">Days 30-60 · Tighten the close</div>
+      <div class="tl-title" data-en="Ship a documented close calendar and an auto-reconciliation v1." data-fr="Livrer un calendrier de clôture documenté et une réconciliation automatique v1.">Ship a documented close calendar and an auto-reconciliation v1.</div>
+      <div class="tl-desc" data-en="Move the group close from artisanal to repeatable. Bank-to-NAV-to-ledger reconciliation runs daily, exceptions go to a queue. Statutory and prudential reporting templates locked. First clean monthly pack delivered to the Head of Finance." data-fr="Faire passer la clôture groupe d'artisanale à reproductible. Réconciliation banque-NAV-grand livre quotidienne, écarts en file d'attente. Templates statutaire et prudentiel verrouillés. Premier pack mensuel propre remis au Head of Finance.">
+        Move the group close from artisanal to repeatable. Bank-to-NAV-to-ledger reconciliation runs daily, exceptions go to a queue. Statutory and prudential reporting templates locked. First clean monthly pack delivered to the Head of Finance.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when" data-en="Days 60-90 · Build the forecast" data-fr="Jours 60-90 · Construire la prévision">Days 60-90 · Build the forecast</div>
+      <div class="tl-title" data-en="Stand up the rolling cash forecast and the first-line controls v1." data-fr="Mettre en place la prévision de trésorerie glissante et les contrôles de 1er niveau v1.">Stand up the rolling cash forecast and the first-line controls v1.</div>
+      <div class="tl-desc" data-en="A driver-based 12-month cash forecast by currency, refreshed monthly, sensitivities included. First-line controls coded as deterministic checks (segregation, exposure, payment thresholds). One quarterly review cycle ran end-to-end. Then: the next 90 days." data-fr="Une prévision de trésorerie 12 mois glissants pilotée par drivers, par devise, rafraîchie mensuellement, sensibilités incluses. Contrôles de 1er niveau codés en checks déterministes (ségrégation, exposition, seuils de paiement). Un cycle de revue trimestrielle bouclé de bout en bout. Puis : les 90 jours suivants.">
+        A driver-based 12-month cash forecast by currency, refreshed monthly, sensitivities included. First-line controls coded as deterministic checks (segregation, exposure, payment thresholds). One quarterly review cycle ran end-to-end. Then: the next 90 days.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 9: MANIFESTO ─── -->
+<div id="manifesto" class="manifesto">
+  <div class="manifesto-inner">
+    <div class="section-tag" data-en="09 · The Closing" data-fr="09 · Le Mot de la Fin">09 · The Closing</div>
+    <h2 data-en="I don't wait to learn the job.&nbsp;<em>I do the work first.</em>" data-fr="Je n'attends pas d'apprendre le poste.&nbsp;<em>Je fais le travail d'abord.</em>">I don't wait to learn the job.&nbsp;<em>I do the work first.</em></h2>
+
+    <div class="manifesto-quote" data-en="Spiko's mission is to internalise the financial infrastructure others outsource. My approach is the same. I build my tools rather than wait for them. This site, this dashboard, this forecast, this 90-day plan: all built before I asked you for an interview. The CV and the cover letter are the formality. This is the work." data-fr="La mission de Spiko, c'est d'internaliser l'infrastructure financière que d'autres sous-traitent. Mon approche est la même. Je construis mes outils plutôt que de les attendre. Ce site, ce dashboard, cette prévision, ce plan 90 jours : tout a été construit avant de vous demander un entretien. Le CV et la lettre sont la formalité. Voici le travail.">
+      Spiko's mission is to internalise the financial infrastructure others outsource. My approach is the same. I build my tools rather than wait for them. This site, this dashboard, this forecast, this 90-day plan: all built before I asked you for an interview. The CV and the cover letter are the formality. This is the work.
+    </div>
+
+    <div class="manifesto-sign">
+      <div>
+        <div class="sign-name">Saranne Ndamba</div>
+        <div class="sign-role" data-en="Finance Manager · Available immediately · Mobile to Paris" data-fr="Finance Manager · Disponible immédiatement · Mobile sur Paris">Finance Manager · Available immediately · Mobile to Paris</div>
+      </div>
+      <div class="sign-cta">
+        <a href="mailto:saranne.ndamba@outlook.com" class="btn">
+          <span data-en="Let's talk" data-fr="Échangeons">Let's talk</span>
+          <span>→</span>
+        </a>
+        <a href="https://saranne-ndamba-portfolio.netlify.app" target="_blank" rel="noopener" class="btn ghost" data-en="Full portfolio" data-fr="Portfolio complet">Full portfolio</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Saranne Ndamba · <span data-en="Built for Spiko" data-fr="Conçu pour Spiko">Built for Spiko</span></div>
+    <div class="footer-links">
+      <a href="mailto:saranne.ndamba@outlook.com">Email</a>
+      <a href="https://www.linkedin.com/in/sarannendamba" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Anne71-cloud" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://saranne-ndamba-portfolio.netlify.app" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+    <div class="footer-meta" data-en="A bespoke build · Not affiliated with Spiko" data-fr="Conception sur-mesure · Sans affiliation avec Spiko">A bespoke build · Not affiliated with Spiko</div>
+  </div>
+</footer>
+
+<script>
+  // Language toggle
+  const langButtons = document.querySelectorAll('.lang-toggle button');
+  const langElements = document.querySelectorAll('[data-en]');
+
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang;
+      langButtons.forEach(b => b.classList.toggle('active', b === btn));
+      langElements.forEach(el => {
+        const txt = el.dataset[lang];
+        if (txt) el.innerHTML = txt;
+      });
+      document.documentElement.lang = lang;
+    });
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .manifesto').forEach(s => {
+    s.classList.add('reveal');
+    observer.observe(s);
+  });
+</script>
+
+</body>
+</html>
